@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management App</title>
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Xanh+Mono:ital@0;1&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="page-header">
+        <p class="eyebrow"> Motivation • Ambition • Focus</p>
+        <h1>Goal Dashboard</h1>
+        <p>Build momentum one completed task at a time.</p>
+    </header>
+    <section class="progress-section">
+        <div class="progress-wheel" id="progress-wheel">
+            <span id="progress-percent">0%</span>
+        </div>
+        <p id="progress-summary">0 of 0 tasks completed</p>
+    </section>
+    <form id="addTaskForm">
+        <label for="task-name">Task Name:</label>
+        <input type="text" name="task-name" id="task-name"><br>
+        <label for="category">Category:</label>
+        <input type="text" name="category" id="category"><br>
+        <label for="deadline">Deadline:</label>
+        <input type="date" name="deadline" id="deadline"><br>
+        <label for="status">Status:</label>
+        <input type="text" name="status" id="status">
+        <button type="submit" id="add-task">Add Task</button>
+    </form>
+    <section class="task-list-container">
+        <ul class="task-list" id="task-list">
+        </ul>
+    </section>
+</body>
+</html>

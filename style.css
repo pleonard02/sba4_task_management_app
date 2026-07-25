@@ -1,0 +1,118 @@
+body {
+    font-family: 'Xanh Mono', 'Arial', sans-serif;
+    margin: 0;
+    padding: 2rem;
+    background: linear-gradient(
+        135deg,
+        #FFF7ED, 
+        #FEF3c7
+    );
+    color: #3F2D26;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.page-header h1 {
+    margin: 0.25rem 0;
+    color: #B91C1C;
+    font-size: 2.5rem;
+}
+
+.eyebrow {
+    margin: 0;
+    color: #EA580c;
+    font-weight: bold;
+    letter-spacing: 0.08rem;
+    text-transform: uppercase;
+}
+
+.progress-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 2rem;
+}
+
+.progress-wheel {
+    --progress: 0%;
+
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #f97316 var(--progress),
+        #fde68a var(--progress)
+    );
+
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.progress-wheel::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background-color: #fffaf4;
+}
+
+.progress-wheel span {
+    position: relative;
+    z-index: 1;
+    color: #c81e1e;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+#progress-summary {
+    margin: 0;
+    font-weight: bold;
+}
+
+form {
+    background-color: white;
+    border-top: 6px solid #C62828;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.task-list li {
+    background: white;
+    border-left: 8px solid #F57C00;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    list-style-type: none;
+}
+
+.task-list p:first-child {
+    color: #C62828;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.status {
+    display: inline-block;
+    background: #FBC02D;
+    padding: .35rem .75rem;
+    border-radius: 999px;
+    font-weight: bold;
+}
+
+.task-actions {
+    opacity: 0;
+    transition: opacity .2s;
+}
+
+.task-list li:hover .task-actions {
+    opacity: 1;
+}
