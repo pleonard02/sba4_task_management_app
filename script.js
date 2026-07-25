@@ -92,6 +92,27 @@ taskList.addEventListener("click", (event) => {
 
         addTaskButton.textContent = "Update Task";
     }
+
+    if (clickedButton.classList.contains("delete-btn")) {
+        const taskId = clickedButton.dataset.id;
+
+        const confirmDelete = confirm("Are you sure you want to delete this task?");
+
+        if (confirmDelete) { 
+            const index = tasks.findIndex(
+                task => task.id === taskId
+            );
+
+            if (index !== -1) {
+                tasks.splice(index, 1);
+
+                localStorage.setItem("tasks", JSON.stringify(tasks));
+
+                displayTasks();
+                updateProgress();
+            }
+        }
+    }
 });
 
 function updateProgress() {
