@@ -1,6 +1,6 @@
-    const savedTasks = JSON.parse(localStorage.getItem("tasks"));
-    const tasks = savedTasks || [];
-    let editingTaskId = null;
+const savedTasks = JSON.parse(localStorage.getItem("tasks"));
+const tasks = savedTasks || [];
+let editingTaskId = null;
 
 const taskNameInput = document.getElementById('task-name');
 const taskCategory = document.getElementById('category');
@@ -8,33 +8,39 @@ const taskDeadline = document.getElementById('deadline');
 const taskStatus = document.getElementById('status');
 const addTaskButton = document.getElementById('add-task');
 const form = document.getElementById('addTaskForm');
+const taskNameFilter = document.getElementById('task-name-filter')
+const categoryFilters = document.getElementById('category-filter');
+const statusFilter = document.getElementById('status-filter');
+const deadlineFilter = document.getElementById('deadline-filter');
+const filterButton = document.getElementById('filter-tasks');
+const clearFilterButton = document.getElementById('clear-filters');
 
 
 const taskList = document.querySelector('#task-list');
 
-function displayTasks() {
+function displayTasks(tasksToDisplay = tasks) {
     taskList.innerHTML = "";
 
-    for (let i=0; i < tasks.length; i++) {
+    for (let i=0; i < tasksToDisplay.length; i++) {
         taskList.innerHTML += `
             <li>
-                <p>Task: ${tasks[i]["task-name"]}</p>
-                <p>Category: ${tasks[i].category}</p>
-                <p>Deadline: ${tasks[i].deadline}</p>
-                <p>Status: ${tasks[i].status}</p>
+                <p>Task: ${tasksToDisplay[i]["task-name"]}</p>
+                <p>Category: ${tasksToDisplay[i].category}</p>
+                <p>Deadline: ${tasksToDisplay[i].deadline}</p>
+                <p>Status: ${tasksToDisplay[i].status}</p>
 
                 <div class="task-actions">
                     <button 
                         type="button"
                         class="edit-btn"
-                        data-id="${tasks[i].id}">
+                        data-id="${tasksToDisplay[i].id}">
                         Edit
                     </button>
 
                     <button 
                         type="button"
                         class="delete-btn"
-                        data-id="${tasks[i].id}">
+                        data-id="${tasksToDisplay[i].id}">
                         Delete
                     </button>
                 </div>
@@ -133,6 +139,46 @@ function updateProgress() {
 
     progressSummary.textContent = `${completedTasks.length} of ${tasks.length} tasks completed`;
 }
+
+filterButton.addEventListener("click", () => {
+    const selectedTaskName = taskNameFilter.value.trim().toLowerCase();
+    const selectedCategory = categoryFilters.value.trim().toLowerCase();
+    const selectedStatus = statusFilter.value.trim().toLowerCase();
+    const selectedDeadline = deadlineFilter.value;
+
+    const filteredTasks = tasks.filter(task => {
+        const matchesTaskName = 
+            selectedTaskName === "" ||
+                task["task-name"].trim().toLowerCase().includes(selectedTaskName);
+
+        const matchesCategory = 
+            selectedCategory === "" ||
+            task.category.trim().toLowerCase() === selectedCategory;
+
+        const matchesStatus =
+            selectedStatus === "" ||
+            task.status.trim().toLowerCase() === selectedStatus;
+
+        const matchesDeadline = 
+            selectedDeadline === "" || 
+            task.deadline <= selectedDeadline;
+
+        return (matchesTaskName && matchesCategory && matchesStatus && matchesDeadline);
+    });
+
+    displayTasks(filteredTasks);
+
+});
+
+clearFilterButton.addEventListener("click", () => {
+    taskNameFilter.value = "";
+    categoryFilters.value = "";
+    statusFilter.value = "";
+    deadlineFilter.value = "";
+
+    displayTasks();
+    updateProgress();
+});
 
 displayTasks();
 updateProgress();

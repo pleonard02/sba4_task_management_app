@@ -33,6 +33,26 @@
         <input type="text" name="status" id="status">
         <button type="submit" id="add-task">Add Task</button>
     </form>
+    <section class="filters">
+        <label for = "task-name-filter">Task name: </label>
+        <input type="text" id="task-name-filter">
+        <label for="category-filter">Category: </label>
+        <input type="text" id="category-filter">
+
+        <label for="status-filter">Status: </label>
+        <select id="status-filter">
+            <option value="">All statuses</option>
+            <option value="not started">Not Started</option>
+            <option value="in progress">In Progress</option>
+            <option value="completed">completed</option>
+        </select>
+
+        <label for="deadline-filter">Due before:</label>
+        <input type="date" name="deadline-filter" id="deadline-filter">
+
+        <button type="button" id="filter-tasks">Filter Tasks</button>
+        <button type="button" id="clear-filters">Clear Filters</button>
+    </section>
     <section class="task-list-container">
         <ul class="task-list" id="task-list">
         </ul>
