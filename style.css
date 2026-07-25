@@ -77,19 +77,34 @@ body {
 }
 
 form {
+    display: grid;
+    grid-template-columns: auto minmax(160px, 1fr) auto minmax(160px, 1fr);
+    gap: 0.75rem 1rem;
+    align-items: center;
     background-color: white;
     border-top: 6px solid #C62828;
     border-radius: 16px;
-    padding: 1.5rem;
+    padding: 1.25rem;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
+.task-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: 1rem;
+    padding: 0;
+    margin-top: 1rem;
+}
+
 .task-list li {
+    width: 280px;
     background: white;
-    border-left: 8px solid #F57C00;
+    border-left: 6px solid #F57C00;
     border-radius: 12px;
     padding: 1rem;
-    margin-bottom: 1rem;
+    margin-bottom: 0;
+    min-height: 180px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     list-style-type: none;
 }
@@ -115,4 +130,66 @@ form {
 
 .task-list li:hover .task-actions {
     opacity: 1;
+}
+
+.deadline-warning {
+    display: inline-block;
+    margin-left: 0.4rem;
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.deadline-warning.overdue {
+    color: #C62828;
+}
+
+.deadline-warning.due-soon {
+    color: #F97316;
+}
+
+#add-task {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+form,
+.filters,
+.task-list-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+@media (max-width: 700px) {
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    #add-task {
+        grid-column: auto;
+    }
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #FFF3DC;
+    border: 1px solid #F4C98B;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+form input, 
+form select, 
+.filters input, 
+.filters select {
+    padding: 0.5rem 0.65rem;
+    border: 1px solid #D6B58C;
+    border-radius: 6px;
+    font: inherit;
 }

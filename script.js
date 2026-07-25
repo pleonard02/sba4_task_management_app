@@ -21,12 +21,40 @@ const taskList = document.querySelector('#task-list');
 function displayTasks(tasksToDisplay = tasks) {
     taskList.innerHTML = "";
 
+    tasksToDisplay = [...tasksToDisplay].sort((a, b) => {
+        return new Date(a.deadline) - new Date(b.deadline);
+    });
+
     for (let i=0; i < tasksToDisplay.length; i++) {
+        const task = tasksToDisplay[i];
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const deadline = new Date(`${task.deadline}T00:00:00`);
+
+        const millisecondsPerDay = 1000 * 60 * 60 * 24;
+
+        const daysUntilDeadline = Math.ceil((deadline - today) /millisecondsPerDay);
+
+        let deadlineWarning = "";
+
+        const isCompleted = task.status.trim().toLowerCase() === "completed";
+
+        if (!isCompleted && daysUntilDeadline < 0) {
+            deadlineWarning = '<span class="deadline-warning overdue" title="Overdue">!</span>';
+        } else if (
+            !isCompleted &&
+            daysUntilDeadline >= 0 &&
+            daysUntilDeadline <= 3) {
+                deadlineWarning = '<span class="deadline-warning due-soon" title="Due soon">!</span>';
+            }
+
         taskList.innerHTML += `
             <li>
                 <p>Task: ${tasksToDisplay[i]["task-name"]}</p>
                 <p>Category: ${tasksToDisplay[i].category}</p>
-                <p>Deadline: ${tasksToDisplay[i].deadline}</p>
+                <p>Deadline: ${tasksToDisplay[i].deadline}${deadlineWarning}</p>
                 <p>Status: ${tasksToDisplay[i].status}</p>
 
                 <div class="task-actions">
