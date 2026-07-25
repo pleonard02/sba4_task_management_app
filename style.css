@@ -10,6 +10,59 @@ body {
     color: #3F2D26;
 }
 
+fieldset {
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+
+legend {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #C62828;
+    margin-bottom: 1rem;
+}
+
+#feedback-message {
+    display: none;
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+#feedback-message.success {
+    background-color: #E8F5E9;
+    color: #2E7D32;
+    border-left: 4px solid #2E7D32;
+}
+
+#feedback-message.info {
+    background-color: #E3F2FD;
+    color: #1565C0;
+    border-left: 4px solid #1565C0;
+}
+
+#feedback-message.error {
+    background-color: #FDECEA;
+    color: #C62828;
+    border-left: 4px solid #C62828;
+}
+
+button {
+    background: #F97316;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: .55rem 1rem;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #EA580c;
+}
+
 .page-header {
     text-align: center;
     margin-bottom: 1rem;
@@ -88,6 +141,12 @@ form {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
+form.editing {
+    background-color: #FFF8E1;
+    border-top-color: #F9A825;
+    box-shadow: 0 8px 20px rgba(249, 168, 37, 0.18);
+}
+
 .task-list {
     display: flex;
     flex-wrap: wrap;
@@ -115,6 +174,25 @@ form {
     font-size: 1.2rem;
 }
 
+.task-list .empty-state {
+    width: 100%;
+    min-height: auto;
+    text-align: center;
+    border-left: none;
+    border-top: 4px solid #F4C98B;
+    color: #6B4F3F;
+}
+
+.task-list .empty-state p:first-child {
+    color: #C62828;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.task-list .empty-state p:last-child {
+    margin-bottom: 0;
+}
+
 .status {
     display: inline-block;
     background: #FBC02D;
@@ -134,18 +212,21 @@ form {
 
 .deadline-warning {
     display: inline-block;
-    margin-left: 0.4rem;
-    font-size: 2rem;
-    font-weight: bold;
-    line-height: 1;
+    margin-left: 0.5rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
 }
 
 .deadline-warning.overdue {
     color: #C62828;
+    background-color: #FFE4E6;
 }
 
 .deadline-warning.due-soon {
     color: #F97316;
+    background-color: #FEF3C7;
 }
 
 #add-task {
@@ -158,16 +239,6 @@ form,
 .task-list-container {
     max-width: 1400px;
     margin: 0 auto;
-}
-
-@media (max-width: 700px) {
-    form {
-        grid-template-columns: 1fr;
-    }
-
-    #add-task {
-        grid-column: auto;
-    }
 }
 
 .filters {
@@ -192,4 +263,37 @@ form select,
     border: 1px solid #D6B58C;
     border-radius: 6px;
     font: inherit;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status-badge.completed {
+    background: #E8F5E9;
+    color: #2E7D32;
+}
+
+.status-badge.in-progress {
+    background: #FFF8E1;
+    color: #F9A825;
+}
+
+.status-badge.not-started {
+    background: #F5F5F5;
+    color: #616161;
+}
+
+@media (max-width: 700px) {
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    #add-task {
+        grid-column: auto;
+    }
 }

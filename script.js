@@ -1,3 +1,4 @@
+//load previously saved tasks, or begin with an empty task list.
 const savedTasks = JSON.parse(localStorage.getItem("tasks"));
 const tasks = savedTasks || [];
 let editingTaskId = null;
@@ -14,10 +15,12 @@ const statusFilter = document.getElementById('status-filter');
 const deadlineFilter = document.getElementById('deadline-filter');
 const filterButton = document.getElementById('filter-tasks');
 const clearFilterButton = document.getElementById('clear-filters');
+const feedbackMessage = document.getElementById('feedback-message');
 
 
 const taskList = document.querySelector('#task-list');
 
+//Create a sorted copy so the original tasks array is not modified.
 function displayTasks(tasksToDisplay = tasks) {
     taskList.innerHTML = "";
 
@@ -25,10 +28,33 @@ function displayTasks(tasksToDisplay = tasks) {
         return new Date(a.deadline) - new Date(b.deadline);
     });
 
+    if (tasksToDisplay.length === 0) {
+        if (tasks.length === 0) {
+            taskList.innerHTML = `
+                <li class="empty-state">
+                    <p>No tasks yet.</p>
+                    <p>Add your first goal above!</p>
+                </li>
+            `;
+        } else {
+            taskList.innerHTML = `
+                <li class="empty-state">
+                    <p>No matching tasks.</p>
+                    <p>Try changing or clearing your filters.</p>
+                </li>
+            `;
+        }
+
+        return;
+
+    }
+
     for (let i=0; i < tasksToDisplay.length; i++) {
         const task = tasksToDisplay[i];
 
         const today = new Date();
+
+        //Remove the current time so deadlines are compared by calendar date.
         today.setHours(0, 0, 0, 0);
 
         const deadline = new Date(`${task.deadline}T00:00:00`);
@@ -41,34 +67,51 @@ function displayTasks(tasksToDisplay = tasks) {
 
         const isCompleted = task.status.trim().toLowerCase() === "completed";
 
+        let statusBadge = "";
+
+        //Convert each status into a consistent visual badge.
+        switch(task.status.trim().toLowerCase()) {
+            case "completed": 
+                statusBadge = '<span class="status-badge completed">🟢 Completed</span>';
+                break;
+
+            case "in progress": 
+                statusBadge = '<span class="status-badge in-progress">🟡 In Progress</span>';
+                break;
+            
+            default:
+                statusBadge = '<span class="status-badge not-started">⚪ Not Started</span>';
+                break;
+        }
+
         if (!isCompleted && daysUntilDeadline < 0) {
-            deadlineWarning = '<span class="deadline-warning overdue" title="Overdue">!</span>';
+            deadlineWarning = '<span class="deadline-warning overdue" title="Overdue">Overdue!</span>';
         } else if (
             !isCompleted &&
             daysUntilDeadline >= 0 &&
             daysUntilDeadline <= 3) {
-                deadlineWarning = '<span class="deadline-warning due-soon" title="Due soon">!</span>';
+                deadlineWarning = '<span class="deadline-warning due-soon" title="Due soon">Due Soon!</span>';
             }
 
         taskList.innerHTML += `
             <li>
-                <p>Task: ${tasksToDisplay[i]["task-name"]}</p>
-                <p>Category: ${tasksToDisplay[i].category}</p>
-                <p>Deadline: ${tasksToDisplay[i].deadline}${deadlineWarning}</p>
-                <p>Status: ${tasksToDisplay[i].status}</p>
+                <p>Task: ${task["task-name"]}</p>
+                <p>Category: ${task.category}</p>
+                <p>Deadline: ${task.deadline}${deadlineWarning}</p>
+                <p>Status: ${statusBadge}</p>
 
                 <div class="task-actions">
                     <button 
                         type="button"
                         class="edit-btn"
-                        data-id="${tasksToDisplay[i].id}">
+                        data-id="${task.id}">
                         Edit
                     </button>
 
                     <button 
                         type="button"
                         class="delete-btn"
-                        data-id="${tasksToDisplay[i].id}">
+                        data-id="${task.id}">
                         Delete
                     </button>
                 </div>
@@ -77,10 +120,33 @@ function displayTasks(tasksToDisplay = tasks) {
     }
 }
 
+function showFeedback(message, type = "success") {
+    feedbackMessage.style.display = "block";
+    feedbackMessage.textContent = message;
+
+    feedbackMessage.className = "";
+    feedbackMessage.classList.add(type);
+
+    setTimeout(() => {
+        feedbackMessage.style.display = "none";
+        feedbackMessage.textContent = "";
+        feedbackMessage.className = "";
+    }, 3000);
+}
+
 addTaskButton.addEventListener("click", (event) => {
     event.preventDefault();
     const taskData = new FormData(form);
     const formValues = Object.fromEntries(taskData);
+
+    if (
+        formValues["task-name"].trim() === "" ||
+        formValues.category.trim() === "" ||
+        formValues.deadline === ""
+    ) {
+        showFeedback("Please complete all required fields.", "error");
+        return;
+    }
 
     if(editingTaskId) {
         const taskToEdit = tasks.find(
@@ -94,12 +160,18 @@ addTaskButton.addEventListener("click", (event) => {
 
         editingTaskId = null;
         addTaskButton.textContent = "Add Task";
+        form.classList.remove("editing");
+
+        showFeedback("Task updated successfully.");
     } else {
         const obj = { 
             id: crypto.randomUUID(),
             ...Object.fromEntries(taskData)
         };
+
         tasks.push(obj);
+
+        showFeedback("Task added successfully.");
     }
 
     localStorage.setItem("tasks", JSON.stringify(tasks));
@@ -109,6 +181,7 @@ addTaskButton.addEventListener("click", (event) => {
     updateProgress();
 });
 
+//Event delegation lets one listener handle all dynamically created task buttons.
 taskList.addEventListener("click", (event) => {
     const clickedButton = event.target;
 
@@ -125,6 +198,9 @@ taskList.addEventListener("click", (event) => {
         taskStatus.value = taskToEdit.status;
 
         addTaskButton.textContent = "Update Task";
+
+        form.classList.add("editing");
+        showFeedback(`Currently editing "${taskToEdit["task-name"]}"`, "info");
     }
 
     if (clickedButton.classList.contains("delete-btn")) {
@@ -144,6 +220,8 @@ taskList.addEventListener("click", (event) => {
 
                 displayTasks();
                 updateProgress();
+
+                showFeedback("Task deleted successfully.");
             }
         }
     }
@@ -168,6 +246,7 @@ function updateProgress() {
     progressSummary.textContent = `${completedTasks.length} of ${tasks.length} tasks completed`;
 }
 
+//A task must satisfy every active filter to be displayed.
 filterButton.addEventListener("click", () => {
     const selectedTaskName = taskNameFilter.value.trim().toLowerCase();
     const selectedCategory = categoryFilters.value.trim().toLowerCase();
@@ -206,6 +285,7 @@ clearFilterButton.addEventListener("click", () => {
 
     displayTasks();
     updateProgress();
+    showFeedback("Filters cleared.");
 });
 
 displayTasks();

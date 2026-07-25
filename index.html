@@ -23,15 +23,23 @@
         <p id="progress-summary">0 of 0 tasks completed</p>
     </section>
     <form id="addTaskForm">
-        <label for="task-name">Task Name:</label>
-        <input type="text" name="task-name" id="task-name">
-        <label for="category">Category:</label>
-        <input type="text" name="category" id="category">
-        <label for="deadline">Deadline:</label>
-        <input type="date" name="deadline" id="deadline">
-        <label for="status">Status:</label>
-        <input type="text" name="status" id="status">
-        <button type="submit" id="add-task">Add Task</button>
+        <fieldset>
+            <legend>Add a Task: </legend>
+                    <label for="task-name">Task Name:</label>
+            <input type="text" name="task-name" id="task-name">
+            <label for="category">Category:</label>
+            <input type="text" name="category" id="category">
+            <label for="deadline">Deadline:</label>
+            <input type="date" name="deadline" id="deadline">
+            <label for="status">Status:</label>
+            <select name="status" id="status">
+                <option value="not started">Not Started</option>
+                <option value="in progress">In Progress</option>
+                <option value="completed">Completed</option>
+            </select>
+            <button type="submit" id="add-task">Add Task</button>
+            <p id="feedback-message" aria-live="polite"></p>
+        </fieldset>
     </form>
     <section class="filters">
         <label for = "task-name-filter">Task name: </label>
@@ -44,7 +52,7 @@
             <option value="">All statuses</option>
             <option value="not started">Not Started</option>
             <option value="in progress">In Progress</option>
-            <option value="completed">completed</option>
+            <option value="completed">Completed</option>
         </select>
 
         <label for="deadline-filter">Due before:</label>
